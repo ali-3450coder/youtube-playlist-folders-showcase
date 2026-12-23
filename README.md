@@ -61,7 +61,7 @@
 | Veri şeması | `version: 1` (uygulama sürümünden bağımsız, geriye uyumlu migration) |
 | Arayüz dilleri | Türkçe (varsayılan), English, 日本語 |
 
-### Ürün kapsamı 
+### Ürün kapsamı (abartısız özet)
 - **Yerel klasörleme (`/feed/playlists`):** Profil başına tek listeyi tek klasöre bağlar; klasörler arası taşıma **açık onay** ister. Varsayılan kapaklarda renk geçişli büyük tipografi, isteğe bağlı yerel **PNG / JPEG / WebP** kapakta **Sığdır / Doldur** önizlemesi sunulur.
 - **Sıralama ve ilerleme:** Numaraya tıklayarak, yön düğmeleriyle veya sürükle-bırakla yerel sıralama; *Başlamadı / Devam ediyor / Tamamlandı* durumu (tamamlananlar görünümde altta gruplanır, kaydedilmiş manuel sıra korunur).
 - **Gezinme ve izolasyon:** Kişisel klasör arayüzü yabancı kanal listelerine eklenmez. `/playlist?list=…` ve liste parametreli `/watch` sayfalarında yalnızca salt okunur klasör rozeti gösterilir. Tarayıcı **Geri/İleri** geçmişi `#ypf-folder` yerel fragment'i ile yönetilir.
@@ -148,22 +148,29 @@ Tüm sınırlar çalışma zamanında şema doğrulayıcı ve istek kontrolcüs�
 
 ---
 
-## Arayüz Galerisi
+## Arayüz Galerisi (`v1.9.3`)
+
+<div align="center">
+  <img src="assets/ui-01-folders.png" alt="Güncel v1.9.3 klasör çalışma alanı — tipografik ve özel kapaklı klasörler" width="100%" />
+  <p><sub><strong>Klasör Çalışma Alanı (`/feed/playlists`)</strong> — renk geçişli büyük tipografili varsayılan kapaklar, alt gradyanlı özel kapak örneği, klasör ve ilerleme filtreleri</sub></p>
+</div>
+
+<br />
 
 <table>
   <tr>
     <td width="50%">
-      <img src="assets/01-klasorler.png" alt="Klasör görünümü sentetik arayüz önizlemesi" width="100%" />
-      <p align="center"><sub><strong>Klasör Çalışma Alanı</strong> — renkli klasörler, arama ve klasör filtresi</sub></p>
+      <img src="assets/ui-02-inside-folder.png" alt="Güncel v1.9.3 klasör içi görünüm — ilerleme, toplam saat ve sıralama" width="100%" />
+      <p align="center"><sub><strong>Klasör İçi Görünüm</strong> — 3 durumlu ilerleme, tamamlananların altta gruplanması, toplam saat göstergesi ve güvenli sıralama kontrolleri</sub></p>
     </td>
     <td width="50%">
-      <img src="assets/02-profiller.png" alt="Profil ve yedekleme popup sentetik arayüz önizlemesi" width="100%" />
-      <p align="center"><sub><strong>Profil &amp; Yedekleme Popup</strong> — profiller, renk/simge paleti, JSON yedek</sub></p>
+      <img src="assets/ui-03-popup.png" alt="Güncel v1.9.3 popup — dil seçimi, profiller ve eklemeli yedek" width="100%" />
+      <p align="center"><sub><strong>Popup (380 px sabit genişlik)</strong> — Türkçe / English / 日本語 dil seçici, yerel profiller ve eklemeli JSON yedekleme</sub></p>
     </td>
   </tr>
 </table>
 
-<sub><em>Dürüstlük notu: Ekran görüntüleri kişisel veri içermeyen sentetik önizlemelerdir (1.6.x arayüz tasarımı). Güncel `v1.9.3` sürümünde varsayılan kapaklar tipografik renk geçişine geçirilmiş; isteğe bağlı yerel kapak, 3 durumlu ilerleme ve toplam süre kontrolleri eklenmiştir.</em></sub>
+<sub><em>Şeffaflık notu: Görseller doğrudan güncel `v1.9.3` stil dosyalarıyla sentetik örnek veriler üzerinden oluşturulmuştur; gerçek YouTube hesabı, kişisel liste veya kullanıcı verisi içermez.</em></sub>
 
 ---
 
