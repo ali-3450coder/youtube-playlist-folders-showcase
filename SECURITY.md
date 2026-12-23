@@ -4,7 +4,7 @@
 - **Yalnızca yerel depolama:** Profiller, klasörler, atamalar, sıralama ve ilerleme kayıtları cihazınızda `chrome.storage.local` içinde saklanır.
 - **Minimum izinler:** Eklenti yalnızca `storage` iznini ister; içerik betiği yalnızca `https://www.youtube.com/*` adresinde çalışır.
 - **Sıfır takip:** Geliştiriciye ait sunucu, analitik, reklam kimliği, telemetri, çerez/token okuma veya YouTube yazma API'si yoktur.
-- **Anonim süre okuma:** Toplam süre doğrulaması için yalnızca herkese açık oynatma listesi sayfalarına çerezsiz ve kimlik doğrulamasız (`credentials: 'omit'`, `no-referrer`, `redirect: 'error'`) salt okunur `GET` isteği gönderilir.
+- **Anonim süre okuma:** Toplam süre doğrulaması için yalnızca herkese açık oynatma listesi sayfalarına çerezsiz ve kimlik doğrulamasız (`credentials: 'omit'`, `no-referrer`, `redirect: 'error'`, 8 sn zaman aşımı, 4 MB sınır) salt okunur `GET` isteği gönderilir.
 - **İçerik güvenlik politikası:** `script-src 'self'; object-src 'none'` — uzaktan kod yürütülmez.
 
 Resmî gizlilik politikası: https://sites.google.com/view/ali3450-coder-gizlilik

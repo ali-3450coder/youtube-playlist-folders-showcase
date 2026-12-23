@@ -4,8 +4,10 @@
   "releaseDate": "2026-12-23",
   "zipBytes": 73816,
   "fileCount": 11,
+  "modules": 10,
+  "sourceLines": 2069,
   "tests": "120/120 otomatik test PASS",
   "storeUrl": "https://chromewebstore.google.com/detail/pmelcgpeljgofjbpbalighhaoldindcj",
   "privacyPolicyUrl": "https://sites.google.com/view/ali3450-coder-gizlilik",
-  "readmeSha256": "bd51f65c6ed35bf0475f588826c092f71de267c599589e3bfe51393ccd93aa48"
+  "readmeSha256": "089184069b4990dacade65e6c47b674b7be68d2a3d21f9319157030bda1d034b"
 }
