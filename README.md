@@ -41,7 +41,7 @@
 ---
 
 > [!NOTE]
-> **Şeffaflık ve kaynak politikası:** *YouTube Liste Klasörleri* Chrome Web Store'da yayında olan kapalı kaynaklı bir yazılımdır. Bu depo; ürünün **gerçek teknik mimarisini, doğrulanmış metriklerini, güvenlik sınırlarını ve bilinen kısıtlarını** abartmadan sergileyen resmî ürün vitrinidir. Kaynak kod, özel QA kayıtları ve kullanıcı verileri burada bulunmaz.
+> **Şeffaflık ve kaynak politikası:** *YouTube Liste Klasörleri* Chrome Web Store'da yayında olan kapalı kaynaklı bir yazılımdır. Bu depo; ürünün **gerçek teknik mimarisini, doğrulanmış metriklerini, güvenlik sınırlarını ve bilinen kısıtlarını** sergileyen resmî ürün vitrinidir. Kaynak kod, özel QA kayıtları ve kullanıcı verileri burada bulunmaz.
 >
 > **Bağlantılar:** [Chrome Web Store](https://chromewebstore.google.com/detail/pmelcgpeljgofjbpbalighhaoldindcj) · [Gizlilik Politikası](https://sites.google.com/view/ali3450-coder-gizlilik) · [Güvenlik Modeli](SECURITY.md)
 
