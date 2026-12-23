@@ -61,7 +61,7 @@
 | Veri şeması | `version: 1` (uygulama sürümünden bağımsız, geriye uyumlu migration) |
 | Arayüz dilleri | Türkçe (varsayılan), English, 日本語 |
 
-### Ürün kapsamı (abartısız özet)
+### Ürün kapsamı 
 - **Yerel klasörleme (`/feed/playlists`):** Profil başına tek listeyi tek klasöre bağlar; klasörler arası taşıma **açık onay** ister. Varsayılan kapaklarda renk geçişli büyük tipografi, isteğe bağlı yerel **PNG / JPEG / WebP** kapakta **Sığdır / Doldur** önizlemesi sunulur.
 - **Sıralama ve ilerleme:** Numaraya tıklayarak, yön düğmeleriyle veya sürükle-bırakla yerel sıralama; *Başlamadı / Devam ediyor / Tamamlandı* durumu (tamamlananlar görünümde altta gruplanır, kaydedilmiş manuel sıra korunur).
 - **Gezinme ve izolasyon:** Kişisel klasör arayüzü yabancı kanal listelerine eklenmez. `/playlist?list=…` ve liste parametreli `/watch` sayfalarında yalnızca salt okunur klasör rozeti gösterilir. Tarayıcı **Geri/İleri** geçmişi `#ypf-folder` yerel fragment'i ile yönetilir.
