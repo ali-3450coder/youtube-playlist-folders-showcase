@@ -4,204 +4,205 @@
 
 ## v1.9.3 — 2026-11-23
 
-- Dört kollu kalite incelemesi: veri/kuyruk/yedek, yaşam döngüsü/DOM/gezinme, UI/erişilebilirlik/paket ve ana entegrasyon/güvenlik kontrolü.
-- Manuel toplamın eski ölçüm yerine görünümde öncelikli olması düzeltildi; elle girilen alan boşaltılınca saklı ölçüm görünür.
-- Süre veya tamamlanma sayısı güncellemesinin aktif pointer/native sürükleme kaynağını DOM'dan kaldırması önlendi. Görünüm hareket boyunca ertelenir; bitiş, iptal, capture kaybı veya pencere odağı kaybında güncel state ile yenilenir. Gezinme ve cleanup hareketi sonlandırır.
-- Değişen süre tooltip'i nedeniyle odağın başka karta/araç çubuğuna atlaması sabit kontrol anahtarıyla düzeltildi. Klasör kaydından sonra modal, yeniden oluşturulan açıcı kontrole preventScroll ile döner.
-- Sembol/sayı düğmelerine açıklayıcı erişilebilir ad eklendi; görünür metinli süre/breadcrumb adları korunur.
-- Gerçek tarayıcı/fare/ekran okuyucu kabulü bu tur yapılmadı.
+- Elle girilen toplam süre artık eski ölçümün önünde gösterilir; alan boşaltılınca kayıtlı ölçüm yeniden görünür.
+- Süre veya tamamlanma sayısı güncellenirken devam eden sürükleme bozulmaz; görünüm sürükleme bitince ya da iptal edilince güncellenir.
+- Süre ipucu değiştiğinde klavye odağı başka karta veya araç çubuğuna atlamaz. Klasör kaydedildikten sonra odak, sayfayı kaydırmadan açan düğmeye döner.
+- Simge ve sayı düğmelerine ekran okuyucular için açıklayıcı adlar eklendi.
 
 ---
 
 ## v1.9.2 — 2026-11-23
 
-- Kullanıcının ekran görüntüsündeki aşırı dar popup için viewport bağımlı `width: min(380px, 100vw)` kaldırıldı. html/body bağımsız 380 px genişlik ve alt sınır kullanır; popup otomatik boyutlandırması geçici viewport genişliğine bağlı değildir.
-- Header logosunun flex ile ezilmesi engellendi. Veri/iş akışları değişmedi.
-- Popup boyutlandırma CSS sözleşmesi için önce başarısız, düzeltmeden sonra başarılı regresyon testi eklendi. Gerçek Brave görsel kabulü yapılmadı
+- Popup'ın bazı durumlarda aşırı dar açılması düzeltildi; popup artık sabit 380 px genişlikle açılır.
+- Başlıktaki logonun sıkışması engellendi. Veriler ve iş akışları değişmedi.
 
 ---
 
 ## v1.9.1 — 2026-11-23
 
-- Kayıtlı toplam için “YouTube’dan süreyi oku” düğmesinin sonucu sessizce atması düzeltildi. Açık yenileme isteği, okuma sırasında değişmemiş kaydı günceller; otomatik okuma yalnız eksik değerler içindir.
-- Geciken süre sonucu ile başka sekmede manuel/ölçülen süre yazılması arasındaki yarış giderildi: duration komutundaki isteğe bağlı ifCurrent karşılaştırması background kuyruğunun güncel verisinde yapılır. Aynı koruma DOM ölçümünde de kullanılır. Şema ve mevcut yedekler değişmez.
-- Başarısız açık okuma kayıtlı değeri koruyup durum mesajı gösterir. Manuel süre kaynağı tooltip'te yeniden belirtilir; runtime tanısı güncel sürümü gösterir.
-- Tarayıcı/masaüstü kullanılmadı; belirtilmeyen kullanıcı hatasıyla aynı hata olduğu iddia edilmez.
+- “YouTube’dan süreyi oku” düğmesi, kayıtlı bir toplam varken sonucu yok saymıyor; açıkça istenen okuma kaydı günceller. Otomatik okuma yalnız eksik değerler için çalışır.
+- Geç gelen süre sonucunun başka sekmede elle girilen veya ölçülen süreyi ezmesi engellendi. Veri şeması ve mevcut yedekler değişmedi.
+- Okuma başarısız olursa kayıtlı değer korunur ve durum mesajı gösterilir. Sürenin elle girildiği ipucunda belirtilir.
 
 ---
 
 ## v1.9.0 — 2026-11-22
 
-- Özel kapak üzerinde klasör adı koyu alt gradyan, beyaz metin ve klasör rengi vurgusuyla yeniden görünür. Klasör içi başlık/kontrol grupları uyumlu gradyanlar kullanır.
-- Kullanıcının açık onayıyla çerezsiz, salt okunur YouTube liste sayfasından otomatik kesin toplam süre okuması eklendi. İstek/süre/boyut sınırları, iptal, eksik veri kontrolü ve manuel süreyi koruma eklendi. Gizli veya kısmi listeler için toplam uydurulmaz.
-- Asenkron kart yenilemesinde klavye odağı korunur. Ayrıştırıcı, anonim istek sözleşmesi, sıra/eksik veri, eşzamanlılık, geç sonuç ve iptal regresyonları test edildi.
-- Tarayıcı/masaüstü kullanılmadı; canlı anonim HTTP doğrulaması görsel kabul sayılmaz.
+- Özel kapaklı klasörlerde klasör adı koyu alt gradyan, beyaz metin ve klasör rengi vurgusuyla yeniden okunur hale geldi; klasör içi başlık ve kontroller uyumlu gradyanlar kullanır.
+- Açık onayla, herkese açık YouTube liste sayfasından çerezsiz ve salt okunur otomatik toplam süre okuma eklendi. Elle girilen süre korunur; gizli veya kısmi listeler için toplam tahmin edilmez.
+- Kartlar arka planda yenilenirken klavye odağı korunur.
 
 ---
 
 ## v1.8.2 — 2026-11-22
 
-- Özel kapak görselinin üstündeki yinelenen başlık kaldırıldı. Varsayılan ve özel kapak aynı 16:9 grid alanını kullanır; tam ad ve liste sayısı kapak altında, menü ayrı rezerv alanda kalır.
-- Yeni kapaklar varsayılan olarak sığdırılır; Doldur/ortadan kırp seçeneği eklendi. Saydam görseller nötr arka planla JPEG'e dönüşür. Önceki kaydedilmiş kırpılmış görselin kayıp kısmı geri getirilemez; yeniden seçmek gerekir.
-- Bekleyen decode sırasında submit engellendi; kaldırma/eski sonuç yarışları ve bozuk görsel fallback'i veri silmeden korunur.
-- Klasör içi başlık alanı uzun adlarda esner; liste kartlarının başlık/metadata/rozet ve ilerleme/süre/sıralama kontrolleri ayrı alanlarda düzenlendi. Popup uzun metin/dar ekran/azaltılmış hareket desteği iyileştirildi.
-- Kullanıcı sınırı gereği tarayıcı veya masaüstü kullanılmadı; piksel/görsel kabul yapılmadı.
+- Özel kapak üstündeki yinelenen başlık kaldırıldı. Varsayılan ve özel kapaklar aynı 16:9 alanı kullanır; tam ad ve liste sayısı kapağın altında gösterilir.
+- Yeni kapaklar varsayılan olarak sığdırılır; isteğe bağlı Doldur/ortadan kırp seçeneği eklendi. Saydam görseller nötr arka planla kaydedilir. Daha önce kırpılarak kaydedilmiş kapakların kesilen kısmı geri gelmez; görseli yeniden seçmek gerekir.
+- Görsel işlenirken kaydetme engellendi; bozuk görsellerde veri kaybı olmadan varsayılan kapağa dönülür.
+- Uzun klasör adlarında başlık alanı esner; liste kartlarında başlık, bilgi, rozet ve ilerleme/süre/sıralama kontrolleri ayrı alanlara yerleşti. Popup uzun metin, dar ekran ve azaltılmış hareket tercihini daha iyi destekler.
 
 ---
 
 ## v1.8.1 — 2026-11-22
 
-- Varsayılan klasör kapakları referans görsele göre ikon yerine renk geçişi ve ortalanmış büyük beyaz başlık kullanır. Başlık görünümde büyük harftir; kayıtlı ad değişmez.
-- Kart altındaki ad/liste sayısı/menü ve özel kapaklar korunur. Yüklenemeyen özel kapak varsayılan yazılı kapağa döner.
-- Kullanıcı yalnız kod düzenlemeye izin verdiğinden tarayıcı/masaüstü ve görsel kabul yapılmadı
+- Varsayılan klasör kapakları ikon yerine renk geçişi ve ortalanmış büyük beyaz başlık kullanır. Başlık büyük harfle gösterilir; kayıtlı ad değişmez.
+- Kart altındaki ad, liste sayısı, menü ve özel kapaklar korunur. Yüklenemeyen özel kapak varsayılan yazılı kapağa döner.
 
 ---
 
 ## v1.8.0 — 2026-11-22
 
-- İlk Back'te klasörde kalıp ikinci Back'te sayfadan çıkma: eksik native history state geri yüklemesi düzeltildi. Yerel fragment ile Forward/yenileme, popstate snapshot ile breadcrumb parent korunur; hızlı çift dönüş engellenir.
-- Toplam süre ölçümü eklendi: gerçek YouTube yeni/legacy DOM'unda bütün numaralı videolar ve süreleri okunabiliyorsa saniye hassasiyetinde kaydedilir, klasörde saat olarak gösterilir. Eksik/canlı/gizli veri toplam sayılmaz; otomatik scroll, ağ taraması veya yeni izin yok.
-- measured duration migration/keşif/yedek/import koruması; progress select kaynaklı kazara drag engeli.
-- Gerçek Brave gezinme, süre, rozet, kalıcılık ve kanal izolasyonu kabul örnekleri; sentetik çalışma alanında gerçek raster kapak ve fare sürüklemesi.
-- Sınırlama: eski aralıklı medya döngüsü bu örneklerde görülmedi; tüm oynatma koşullarının çözümü iddia edilmez. Yayın yapılmadı.
+- Klasördeyken ilk Geri tuşunun sayfada kalıp ikincisinin sayfadan çıkması düzeltildi. İleri, yenileme ve üst klasör bağlantısı korunur; hızlı çift geri dönüş engellenir.
+- Toplam süre ölçümü eklendi: sayfadaki tüm numaralı videolar ve süreleri okunabiliyorsa toplam saniye hassasiyetinde kaydedilir ve klasörde saat olarak gösterilir. Eksik, canlı veya gizli videolar varsa toplam hesaplanmaz; otomatik kaydırma, ağ taraması veya yeni izin yoktur.
+- Ölçülen süreler yedekleme ve içe aktarmada korunur; ilerleme seçicisine tıklarken yanlışlıkla sürükleme başlaması engellendi.
 
 ---
 
 ## v1.7.0 — 2026-11-22
 
-- Kişisel klasör UI kapsamı `/feed/playlists` ile sınırlandı; kanal listeleri artık kişisel klasörleri göstermez.
-- Başlangıç okumalarına 10 saniye sınırı ve görünür yeniden deneme eklendi. Mutasyonlar otomatik tekrar edilmez; hata logları işlem türünü belirtir.
-- Başlamadı / Devam ediyor / Tamamlandı ve tamamlananları alta gruplama eklendi. Eski `done` kayıtları ve manual sıra korunur.
-- Elle toplam dakika girişi ve saat gösterimi eklendi; otomatik süre hesabı değildir.
-- Açılan playlist/watch listesinde etkin profilin klasör durumu salt okunur gösterilir; kanal sayfasında kişisel UI yoktur.
-- Yerel raster klasör kapağı: 5 MB girdi, 480×270 sıkıştırma, 180 KB kayıt sınırı; veri koruyan doğrulama/import.
-- Sürükleme kaynağı/hedef animasyonu ve azaltılmış hareket tercihi desteği eklendi.
-- Mağaza yayını yapılmadı.
+- Kişisel klasörler yalnız `/feed/playlists` sayfasında gösterilir; kanal listelerinde görünmez.
+- Başlangıçta veriler 10 saniye içinde okunamazsa görünür bir yeniden deneme seçeneği sunulur. Değişiklikler otomatik olarak tekrarlanmaz.
+- Başlamadı / Devam ediyor / Tamamlandı durumları ve tamamlananları alta gruplama eklendi. Eski kayıtlar ve elle verilen sıra korunur.
+- Toplam süre dakika olarak elle girilebilir ve saat olarak gösterilir.
+- Açılan oynatma listesi ve izleme sayfasında etkin profilin klasör bilgisi salt okunur gösterilir.
+- Yerel klasör kapağı görseli eklendi: en fazla 5 MB girdi, 480×270 boyut ve 180 KB kayıt sınırı.
+- Sürükleme animasyonları ve azaltılmış hareket tercihi desteği eklendi.
 
 ---
 
 ## v1.6.5 — 2026-10-13
 
-Derin incelemedeki D01–D08 düzeltildi. Liste sırası doğrulaması Set üyeliğiyle doğrusal çalışır; eksik, tekrar veya başka klasöre ait kimlikler atomik reddedilir. Native kart title değişimleri izlenir; aynı grid başka ata zincirine taşınırsa lifecycle gözlemcileri yeniden bağlanır. Silinen atama hedefi güvenli hata ve tekrar seçim sunar; kapanan diyalog/profil/sayfa sonrası bekleyen atama iptal edilir. İptal edilen sürükleme sonraki aktivasyonu yutmaz.
-Popup düzenleme formunun aria-expanded durumu tutarlıdır; geciken başarı mesajı güncel dilde çevrilir. Güvenlik smoke gerekli hedef yoksa PASS yerine NOT RUN gösterir. Yeni regresyonlar standart release kapısına eklendi. Şema, izinler ve native bağlantılar değişmedi. Mağazaya gönderilmedi; gerçek yeni sürüm kabulü ayrıca kaydedilir.
+- Liste sırası doğrulaması hızlandı; eksik, yinelenen veya başka klasöre ait kayıt içeren sıralama istekleri bütünüyle reddedilir.
+- YouTube kart başlıkları değiştiğinde ya da sayfa yapısı yeniden düzenlendiğinde klasör görünümü güncel kalır.
+- Silinmiş bir klasöre atama yapılmaya çalışılırsa güvenli bir hata ve yeniden seçim sunulur; diyalog, profil veya sayfa kapanınca bekleyen atama iptal edilir.
+- İptal edilen sürükleme sonraki tıklamayı yutmaz.
+- Popup düzenleme formunun erişilebilirlik durumu tutarlı hale geldi; gecikmeli başarı mesajları seçili dilde gösterilir. Veri şeması ve izinler değişmedi.
 
 ---
 
 ## v1.6.4 — 2026-10-12
 
-Kod taramasındaki A01–A11 düzeltildi. Oluştur ve ekle, kendi işlem sonucundaki klasör kimliğini kullanır; eşzamanlı sekme güncellemeleri yanlış hedefe atama yapmaz. Grid dışına taşınan kartın yerel görünürlük/rozet etkileri temizlenir; kayıtları korunur. Açık liste seçicinin klasör filtreleri güncel oluşturma/ad değiştirme/silme işlemlerini izler.
-Eski veride eksik sıra alanı JSON'a eklenmez; örtük sıra eski global kayıt indeksinden hesaplanır. 2 MB sınırına yakın eski veri yalnız eksik varsayılanlarla şişirilmez; açık kullanıcı alanları ve sınır korunur. Keşif kayıt sayısını bir kez hesaplar. Sıra taşmasında mevcut göreli sıra korunarak kompaktlaştırılır; revision tamsayı sınırında taşmaz ve yeni storage olayları geciken cevaplara üstün tutulur.
-Popup ilk okuma/işlem sırasında kontrolleri kapatır, başarısız başlangıca tekrar deneme sunar. Eski veya iptal edilmiş dosya okuması önizleme açamaz; seçilen dosya adı gösterilir. Profil düğmeleri kimlikle güncellenir ve klavye odağı korunur. Audit PoC'leri doğru davranış regresyonlarına çevrilip standart release test kapsamına alındı. Şema ve izinler değişmedi. Oynatıcıya müdahale eklenmedi; gerçek Brave oynatma kabulü ayrıca doğrulanır. Mağazaya gönderilmedi.
+- “Oluştur ve ekle”, birden çok sekme aynı anda güncellense de listeyi doğru klasöre ekler.
+- Sayfadan kaldırılan kartların rozet ve görünürlük etkileri temizlenir; kayıtlar korunur. Liste seçicideki klasör filtreleri klasör oluşturma, yeniden adlandırma ve silme işlemlerini anında yansıtır.
+- Eski verilerde sıra bilgisi eksikse mevcut sıra korunur; 2 MB sınırına yakın eski veriler gereksiz yere büyütülmez. Çok sayıda sıralamadan sonra göreli sıra korunarak sıra numaraları sıkıştırılır.
+- Popup ilk yükleme ve işlemler sırasında kontrolleri kilitler, başarısız başlangıçta yeniden deneme sunar. İptal edilen dosya okuması önizleme açmaz; seçilen dosya adı gösterilir. Profil düğmelerinde klavye odağı korunur. Veri şeması ve izinler değişmedi.
 
 ---
 
 ## v1.6.3 — 2026-10-11
 
-Bundle için ortak lazy route kapısı eklendi: ilk liste sayfasına kadar UI/model/çeviri başlangıcı çalıştırılmaz; watch→listeler SPA korunur. Üretim, test ve localhost önizleme aynı kapıyı kullanır; ek izin veya paket dosyası yoktur.
-Liste dışı sayfalarda başlangıç storage okuması ve storage dinleyicisi kaldırıldı; geç gelen cevaplar ve dispose edilmiş oturumlar yeni sayfada UI açamaz. Tam sayfa keşif observerı session bağlanınca kapanır; gridin yalnızca ataları izlenir. Popstate native dinleyicilere ulaşır. Görüntüsüz karttan video kapağı üretilmez; bilinen özel kapak geçici video görseliyle ezilmez. Seçici geç keşfi/güncel kapağı gösterir, geçersizleşen native kartın yalnız yerel rozeti temizlenir. Kapak aramaları id indexi kullanır; owned DOM değişiklikleri keşif döngüsü başlatmaz. Keşif devam eden yazmayı bekler; popup busy sırasında yeni revisionu korur. Normalizasyon çıktısı da 2 MB sınırında doğrulanır; eksik sıfır süre alanı veriyi şişirmez. Şema/izinler değişmedi; 15 yeni regresyon standart test kapısında. Gerçek Brave kabulü ve oynatma sonucu ayrıca kaydedilir; mağazaya gönderilmedi.
+- Eklenti arayüzü yalnız oynatma listeleri sayfasına gelindiğinde başlatılır; diğer YouTube sayfalarında depolama okunmaz ve dinleyici çalışmaz. İzleme sayfasından listelere geçiş yenilemesiz çalışır.
+- Sayfa değiştikten sonra geç gelen yanıtlar eski arayüzü yeni sayfada açamaz; sayfa izleme yükü azaltıldı.
+- Kapak görseli olmayan kartlar için video kapağı üretilmez; bilinen özel kapaklar geçici video görselleriyle ezilmez.
+- Popup açıkken başka yerden yapılan değişiklikler korunur; 2 MB veri sınırı normalleştirmeden sonra da denetlenir. Veri şeması ve izinler değişmedi.
 
 ---
 
 ## v1.6.2 — 2026-10-10
 
-İkon ve mağaza görselleri yenilendi. Kullanıcı bu sürümü mağaza incelemesine gönderdiğini bildirdi; yayınlandığı doğrulanmadı. Oynatma/kapak/canlı inceleme kanıtları dahili belge ve dahili belge içinde korunuyor.
+- Eklenti simgesi tüm boyutlarda yenilendi; klasör/oynatma işareti ve ortak görsel dil kullanılır.
+- Yeni mağaza ekran görüntüleri ile küçük ve büyük tanıtım görselleri hazırlandı.
 
 ---
 
 ## v1.6.1 — 2026-10-10
 
-S-01: content arayüzü kullanıcı etkileşimleri ortak güven kapısından geçer; sentetik tıklama/change/drag/submit kayıt yapamaz. Programatik requestSubmit ve checkbox'ın üretebildiği trusted olaylar ayrıca tek kullanımlık gerçek fare/klavye etkileşimiyle sınırlandırılır. S-02: klon sonrası null-prototype sözlük korunur; liste komutları own-property ve identifier kontrolüyle geçersiz kimlikleri atomik reddeder. S-03: bozuk kart bağlantıları bağımsız atlanır; kapak fallback protokol/port/credentials sınırları korunur. Saldırı PoC'leri düzeltme regresyonlarına çevrilip standart release kapısına alındı. jsdom akış testlerinin adaptörü yalnızca ayrı test çıktısında bulunur; üretim güvenlik testleri orijinal bundle kullanır. Şema/izinler değişmedi.
+- Güvenlik iyileştirmesi: eklenti arayüzündeki işlemler yalnız gerçek fare veya klavye etkileşimiyle yapılabilir; sayfa betiklerinin ürettiği sahte tıklama, sürükleme veya form olayları kayıt yapamaz.
+- Geçersiz liste kimlikleri içeren komutlar bütünüyle reddedilir.
+- Bozuk kart bağlantıları diğer kartları etkilemeden atlanır; kapak adresleri için güvenli sınırlar korunur. Veri şeması ve izinler değişmedi.
 
 ---
 
 ## v1.6.0 — 2026-10-10
 
-Çeviri kalite kapısı ve İngilizce tekil/çoğul düzeltmeleri. Profil simgeleri 5'ten 20'ye, ortak profil/klasör renkleri 16'ya genişletildi; adlandırılmış renkler kullanım önerileriyle ve canlı profil önizlemesiyle sunulur. Ana listeler, klasör ve liste seçiminde ilerleme filtresi; klasör içinde mevcut sıra/A–Z/Z–A görünümü eklendi. Filtre ve görünüm sıralaması depolamayı veya native kart sırasını değiştirmez. Alfabetik/filtreli görünümde sürükleme ve sıra işlemleri devre dışıdır; mevcut sıra ve tüm durumlara dönünce etkinleşir. Yeni etiketler üç dilde, paletler klavyeyle erişilebilir. Eski/özel renk ve simgeler korunur; şema ve izinler değişmedi. 30 otomatik test, sentetik tarayıcı QA ve güncelleme rehberi.
+- İngilizce çevirilerde tekil/çoğul düzeltmeleri yapıldı.
+- Profil simgeleri 5'ten 20'ye, profil/klasör renkleri 16'ya çıkarıldı; adlandırılmış renkler ve canlı profil önizlemesi eklendi.
+- Ana listeler, klasörler ve liste seçicide ilerleme filtresi; klasör içinde mevcut sıra / A–Z / Z–A görünümü eklendi. Filtreler kayıtlı sırayı değiştirmez; alfabetik veya filtreli görünümde sürükleme kapalıdır.
+- Yeni etiketler üç dilde sunulur; renk ve simge paletleri klavyeyle kullanılabilir. Eski özel renk ve simgeler korunur.
 
 ---
 
 ## v1.5.0 — 2026-10-10
 
-Varsayılan Türkçeye ek olarak İngilizce ve Japonca arayüz desteği eklendi. Popup dil seçimi background yazma kuyruğuyla kaydedilir ve açık YouTube sekmelerine uygulanır. Ekran metinleri, onaylar, hata mesajları ve erişilebilirlik etiketleri çevrilir; kullanıcı adları ve YouTube metadata korunur. Eski şema 1 kayıtları Türkçe varsayılanla geriye uyumlu okunur; yedekten profil eklemek mevcut dil tercihini değiştirmez. Dil geçişinde klasör görünümü, filtre ve native kartlar korunur. Migration, veri koruma, popup yeniden açılış/başarısız yazma ve açık sekme dil geçişi testleri eklendi.
+- Türkçeye ek olarak İngilizce ve Japonca arayüz desteği eklendi. Dil popup'tan seçilir ve açık YouTube sekmelerine hemen uygulanır.
+- Ekran metinleri, onaylar, hata mesajları ve erişilebilirlik etiketleri çevrilir; kullanıcı adları ve YouTube bilgileri olduğu gibi kalır.
+- Eski kayıtlar Türkçe varsayılanla açılır; yedekten profil eklemek dil tercihini değiştirmez. Dil değişince klasör görünümü ve filtreler korunur.
 
 ---
 
 ## v1.4.12 — 2026-10-04
 
-Büyük JSON yedeklerinde girintinin 2 MB içe aktarma sınırını aşması düzeltildi. Yedek dışa aktarılmadan doğrulanır ve kompakt JSON üretilir. Büyük yedek geri okuma ve yetkisiz eklenti mesajı kontrolleri eklendi. Gizlilik ve yayın rehberi güncellendi. Şema ve izinler değişmedi.
+- Büyük JSON yedeklerinin 2 MB içe aktarma sınırını aşması düzeltildi; yedekler dışa aktarılmadan önce doğrulanır ve kompakt kaydedilir.
+- Gizlilik ve yayın bilgileri güncellendi. Veri şeması ve izinler değişmedi.
 
 ---
 
 ## v1.4.11 — 2026-10-03
 
-YouTube SPA geçişinde DOM içinde tutulan gizli ana sayfa kart alanı elenir. hidden değişiklikleri izlenerek görünür oynatma listeleri alanına yeniden bağlanılır. Gerçek Brave’de önceki hata yeniden oluşturuldu; otomatik regresyon testi eklendi.
+- YouTube sayfa geçişlerinden sonra klasörlerin gizli bir kart alanına bağlanması düzeltildi; görünür oynatma listeleri alanına yeniden bağlanılır.
 
 ---
 
 ## v1.4.10 — 2026-10-03
 
-Yeni sekmede geç yüklenen veya YouTube başlangıcında değiştirilen kart alanına yenilemesiz bağlanma. Bekleme uyarısı keşfi durdurmaz; bağlı alan değişmediğinde yeniden tarama yapılmaz. Başlangıç regresyon testi eklendi.
+- Yeni sekmede geç yüklenen veya YouTube açılışında değişen kart alanına sayfa yenilemeden bağlanılır.
 
 ---
 
 ## v1.4.9 — 2026-10-03
 
-Yayın hazırlığı: güncel kullanım/gizlilik/mağaza belgeleri, AI bakım sözleşmesi, sürüm eşleme, release kapısı, paket varlık doğrulaması ve SHA-256 kanıtı. Kullanıcı verisi şeması değişmedi.
+- Yayın hazırlığı: kullanım, gizlilik ve mağaza bilgileri güncellendi; paket bütünlüğü SHA-256 ile doğrulanır. Veri şeması değişmedi.
 
 ---
 
 ## v1.4.8
 
-Keşifte değişmeyen DOM bölgeleri korunur; odak dönüşü otomatik kaydırmaz.
+- Değişmeyen sayfa bölgeleri korunur; odak dönüşü otomatik kaydırma yapmaz.
 
 ---
 
 ## v1.4.7
 
-Ana YouTube listeleri için klasör filtresi, native sıra korunarak.
+- Ana YouTube listeleri için YouTube sırasını koruyan klasör filtresi.
 
 ---
 
 ## v1.4.6
 
-Renkli simgeli özel filtre menüsü ve klavye desteği.
+- Renkli simgeli özel filtre menüsü ve klavye desteği.
 
 ---
 
 ## v1.4.5
 
-Liste seçicide klasör filtresi ve gizli seçim sayacı.
+- Liste seçicide klasör filtresi ve gizli seçim sayacı.
 
 ---
 
 ## v1.4.4
 
-Klasör içi başlık, klasör rozetleri ve taşıma onayı; güncel YouTube kart kapakları.
+- Klasör içi başlık, klasör rozetleri ve taşıma onayı; güncel YouTube kart kapakları.
 
 ---
 
 ## v1.4.3
 
-Klasör görünümleri için tarayıcı geri/ileri geçmişi.
+- Klasör görünümleri için tarayıcı geri/ileri geçmişi.
 
 ---
 
 ## v1.4.2
 
-Profil düzenleme, onaylı silme ve son profil koruması.
+- Profil düzenleme, onaylı silme ve son profil koruması.
 
 ---
 
 ## v1.4.1
 
-Canlı klasör önizlemesi ve renk paleti.
+- Canlı klasör önizlemesi ve renk paleti.
 
 ---
 
 ## v1.4.0
 
-Modern popup, profil simgeleri ve mevcut veriyi koruyan yedek import.
-# 1.6.2
-- Eklenti simgesi tüm boyutlarda yenilendi; klasör/oynatma işareti ve ortak mağaza görsel dili.
-- İki 1280×800 mağaza görseli, 440×280 küçük tanıtım ve 1400×560 büyük tanıtım hazırlandı. Mevcut sentetik UI görüntüleri kullanıldı.
-- Kullanıcıya yönelik açıklama ile gizlilik paneli geliştirici notları ayrı dosyalara alındı.
+- Modern popup, profil simgeleri ve mevcut veriyi koruyan yedek içe aktarma.
