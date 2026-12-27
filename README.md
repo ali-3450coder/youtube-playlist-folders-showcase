@@ -188,12 +188,12 @@ Tüm sınırlar çalışma zamanında şema doğrulayıcı ve istek kontrolcüs�
 
 | Sürüm | Tarih | Özet |
 | --- | --- | --- |
-| `v1.9.3` | 2026-11-23 | Dört kollu kalite incelemesi: veri/kuyruk/yedek, yaşam döngüsü/DOM/gezinme, UI/erişilebilirlik/paket ve ana entegrasyon/güvenlik kontrolü. |
-| `v1.9.2` | 2026-11-23 | Kullanıcının ekran görüntüsündeki aşırı dar popup için viewport bağımlı `width: min(380px, 100vw)` kaldırıldı. html/body bağımsız 380 px genişlik ve alt sınır kullanır; popup otomatik boyutlandırması geçici viewport genişliğine bağlı değildir. |
-| `v1.9.1` | 2026-11-23 | Kayıtlı toplam için “YouTube’dan süreyi oku” düğmesinin sonucu sessizce atması düzeltildi. Açık yenileme isteği, okuma sırasında değişmemiş kaydı günceller; otomatik okuma yalnız eksik değerler içindir. |
-| `v1.9.0` | 2026-11-22 | Özel kapak üzerinde klasör adı koyu alt gradyan, beyaz metin ve klasör rengi vurgusuyla yeniden görünür. Klasör içi başlık/kontrol grupları uyumlu gradyanlar kullanır. |
-| `v1.8.2` | 2026-11-22 | Özel kapak görselinin üstündeki yinelenen başlık kaldırıldı. Varsayılan ve özel kapak aynı 16:9 grid alanını kullanır; tam ad ve liste sayısı kapak altında, menü ayrı rezerv alanda kalır. |
-| `v1.8.1` | 2026-11-22 | Varsayılan klasör kapakları referans görsele göre ikon yerine renk geçişi ve ortalanmış büyük beyaz başlık kullanır. Başlık görünümde büyük harftir; kayıtlı ad değişmez. |
+| `v1.9.3` | 2026-11-23 | Elle girilen toplam süre artık eski ölçümün önünde gösterilir; alan boşaltılınca kayıtlı ölçüm yeniden görünür. |
+| `v1.9.2` | 2026-11-23 | Popup'ın bazı durumlarda aşırı dar açılması düzeltildi; popup artık sabit 380 px genişlikle açılır. |
+| `v1.9.1` | 2026-11-23 | “YouTube’dan süreyi oku” düğmesi, kayıtlı bir toplam varken sonucu yok saymıyor; açıkça istenen okuma kaydı günceller. Otomatik okuma yalnız eksik değerler için çalışır. |
+| `v1.9.0` | 2026-11-22 | Özel kapaklı klasörlerde klasör adı koyu alt gradyan, beyaz metin ve klasör rengi vurgusuyla yeniden okunur hale geldi; klasör içi başlık ve kontroller uyumlu gradyanlar kullanır. |
+| `v1.8.2` | 2026-11-22 | Özel kapak üstündeki yinelenen başlık kaldırıldı. Varsayılan ve özel kapaklar aynı 16:9 alanı kullanır; tam ad ve liste sayısı kapağın altında gösterilir. |
+| `v1.8.1` | 2026-11-22 | Varsayılan klasör kapakları ikon yerine renk geçişi ve ortalanmış büyük beyaz başlık kullanır. Başlık büyük harfle gösterilir; kayıtlı ad değişmez. |
 
 Tüm sürüm kayıtları: [CHANGELOG.md](CHANGELOG.md)
 
